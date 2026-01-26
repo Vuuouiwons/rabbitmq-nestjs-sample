@@ -1,0 +1,128 @@
+{
+    "openapi": "3.0.0",
+    "paths": {
+        "/health": {
+            "get": {
+                "operationId": "AppController_handlHealth",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "The service is healthy."
+                    }
+                },
+                "summary": "Check API Status",
+                "tags": [
+                    "Health Check"
+                ]
+            }
+        },
+        "/dummy/queue1": {
+            "post": {
+                "operationId": "DummyController_handleAddQueue1",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateJobDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Job successfully added to queue."
+                    }
+                },
+                "summary": "Add a job to Queue 1",
+                "tags": [
+                    "Dummy Queues"
+                ]
+            }
+        },
+        "/dummy/queue2": {
+            "post": {
+                "operationId": "DummyController_handleAddQueue2",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateJobDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Job successfully added to queue."
+                    }
+                },
+                "summary": "Add a job to Queue 2",
+                "tags": [
+                    "Dummy Queues"
+                ]
+            }
+        },
+        "/dummy/queue3": {
+            "post": {
+                "operationId": "DummyController_handleAddQueue3",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateJobDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Job successfully added to queue."
+                    }
+                },
+                "summary": "Add a job to Queue 3",
+                "tags": [
+                    "Dummy Queues"
+                ]
+            }
+        }
+    },
+    "info": {
+        "title": "RabbitMQ Sample",
+        "description": "RabbitMQ example for multiple queue and processors",
+        "version": "1.0",
+        "contact": {}
+    },
+    "tags": [],
+    "servers": [],
+    "components": {
+        "schemas": {
+            "CreateJobDto": {
+                "type": "object",
+                "properties": {
+                    "data": {
+                        "type": "object",
+                        "example": "hello_i_am_baymax!",
+                        "description": "Any data"
+                    },
+                    "metadata": {
+                        "type": "object",
+                        "example": {
+                            "foo": "bar"
+                        },
+                        "description": "Additional metadata"
+                    }
+                },
+                "required": [
+                    "data",
+                    "metadata"
+                ]
+            }
+        }
+    }
+}
