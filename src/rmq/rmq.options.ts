@@ -7,7 +7,7 @@ export const QUEUES = [
 
 export const AMQP_CONNECTION_STRING = `amqp://${process.env.RABBITMQ_USER}:${process.env.RABBITMQ_PASSWORD}@${process.env.RABBITMQ_HOST}:${process.env.RABBITMQ_PORT}/${process.env.RABBITMQ_VHOST}`;
 
-export const DUMMY_CLIENT_MODULES: ClientsModuleOptions = dummyQueues.map((queue) => (
+export const DUMMY_CLIENT_MODULES: ClientsModuleOptions = QUEUES.map((queue) => (
   {
     name: queue.toUpperCase(),
     transport: Transport.RMQ,
